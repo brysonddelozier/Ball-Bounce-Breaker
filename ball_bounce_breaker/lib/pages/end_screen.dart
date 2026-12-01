@@ -23,10 +23,10 @@ class EndScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
              Text("Final Score: ${gameState.score}",
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 25, color: Colors.yellowAccent),
             ),
              Text("Best Score: ${gameState.highScores[0]}",
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 25, color: Colors.cyanAccent),
             ),
 
             const Spacer(),
