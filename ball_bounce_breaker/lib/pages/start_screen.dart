@@ -19,13 +19,13 @@ class StartScreen extends StatelessWidget {
         children: [
           const Text(
             "Top 3 Scores",
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25, color: Colors.yellowAccent),
           ),
           Column(
             children: gameState.highScores.map((score){
               return Text(
                 score.toString(),
-                style: const TextStyle(fontSize: 20, color: Colors.black),
+                style: const TextStyle(fontSize: 20, color: Colors.white),
               );
             }).toList(),
           ),

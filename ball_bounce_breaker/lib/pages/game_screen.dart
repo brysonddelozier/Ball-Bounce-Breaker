@@ -22,7 +22,7 @@ class _GameScreenState extends State<GameScreen> {
   static const double _paddleBottom = 40.0; // gap from bottom of screen
   static const double _ballSize = 20.0;
   static const double _ballSpeed = 4.0; // pixels per tick, ~60 ticks/sec
-  static const Color _paddleColor = Colors.white;
+  static const Color _paddleColor = Colors.cyanAccent;
   static const Color _ballColor = Colors.white;
   static int _numLives = 2;
 
@@ -177,12 +177,16 @@ class _GameScreenState extends State<GameScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: const Color(0xFF0A0A1F),
       appBar: AppBar(title: const Text('Game Screen')),
       body: SafeArea(
         child: Column(
           children: [
             Expanded(
+              child: Container(
+              foregroundDecoration: BoxDecoration(
+                border: Border.all(color: Colors.cyanAccent, width: 3),
+              ),
               child: LayoutBuilder(
                 // Measures the play area so ball/paddle/block math knows the screen bounds.
                 builder: (context, constraints) {
@@ -222,6 +226,7 @@ class _GameScreenState extends State<GameScreen> {
                           decoration: const BoxDecoration(
                             color: _ballColor,
                             shape: BoxShape.circle,
+                            boxShadow: [BoxShadow(color: Colors.cyanAccent, blurRadius: 10)],
                           ),
                         ),
                       ),
@@ -233,7 +238,7 @@ class _GameScreenState extends State<GameScreen> {
                           height: _paddleheight,
                           decoration: BoxDecoration(
                             color: _paddleColor,
-                            borderRadius: BorderRadius.circular(4),
+                            boxShadow: const [BoxShadow(color: _paddleColor, blurRadius: 12)],
                           ),
                         ),
                       ),
@@ -243,7 +248,7 @@ class _GameScreenState extends State<GameScreen> {
                         child: Text(
                           "Score: ${widget.gameState.score}",
                           style: const TextStyle(
-                            color: Colors.white, 
+                            color: Colors.yellowAccent, shadows: [Shadow(color: Colors.yellowAccent, blurRadius: 10)], 
                             fontSize: 24, fontWeight: 
                             FontWeight.bold,
                           ),
@@ -255,7 +260,7 @@ class _GameScreenState extends State<GameScreen> {
                         child: Text(
                           "Lives: ${widget.gameState.lives}",
                           style: const TextStyle(
-                            color: Colors.white, 
+                            color: Colors.pinkAccent, shadows: [Shadow(color: Colors.pinkAccent, blurRadius: 10)], 
                             fontSize: 24, fontWeight: 
                             FontWeight.bold,
                           ),
@@ -266,7 +271,7 @@ class _GameScreenState extends State<GameScreen> {
                           child: Text(
                             'Tap Start To Begin!',
                             style:
-                                TextStyle(color: Colors.white, fontSize: 20.0),
+                                TextStyle(color: Colors.greenAccent, fontSize: 20.0),
                           ),
                         ), 
                       if (!_isPlaying && widget.gameState.lives < _numLives)
@@ -274,12 +279,13 @@ class _GameScreenState extends State<GameScreen> {
                           child: Text(
                             'Tap Start To Keep Playing!',
                             style:
-                                TextStyle(color: Colors.white, fontSize: 20.0),
+                                TextStyle(color: Colors.greenAccent, fontSize: 20.0),
                           ),
                         ),                                               
                     ],
                   );
                 },
+              ),
               ),
             ),
             Padding(
@@ -329,6 +335,12 @@ class BlockPainting extends CustomPainter {
 
       final rect = blockRect(block, size);
       canvas.drawRect(rect, brush);
+
+      // Pixel-art bevel: light strip on top, dark strip on the bottom.
+      canvas.drawRect(Rect.fromLTWH(rect.left, rect.top, rect.width, 3),
+          Paint()..color = const Color(0x66FFFFFF));
+      canvas.drawRect(Rect.fromLTWH(rect.left, rect.bottom - 3, rect.width, 3),
+          Paint()..color = const Color(0x66000000));
     }
   }
 
