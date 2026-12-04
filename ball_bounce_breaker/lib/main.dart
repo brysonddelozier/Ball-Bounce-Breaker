@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:ball_bounce_breaker/pages/end_screen.dart';
 import 'package:ball_bounce_breaker/pages/game_screen.dart';
 import 'package:ball_bounce_breaker/pages/start_screen.dart';
+import 'package:lock_orientation_screen/lock_orientation_screen.dart';
 
 void main() {
   final gameState = GameState();
@@ -16,7 +17,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext contest) {
-    return MaterialApp(
+    return LockOrientation(
+      child: MaterialApp(
       theme: ThemeData(
         brightness: Brightness.dark,
         useMaterial3: true,
@@ -60,6 +62,7 @@ class MyApp extends StatelessWidget {
         '/game': (context) => GameScreen(gameState: gameState),
         '/end': (context) => EndScreen(gameState: gameState),
       }
+      ),
     );
   }
   /*Widget build(BuildContext context) {
