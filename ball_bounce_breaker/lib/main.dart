@@ -17,7 +17,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext contest) {
-    return MaterialApp(
+    return LockOrientation(
+      child: MaterialApp(
       theme: ThemeData(
         brightness: Brightness.dark,
         useMaterial3: true,
@@ -61,6 +62,7 @@ class MyApp extends StatelessWidget {
         '/game': (context) => GameScreen(gameState: gameState),
         '/end': (context) => EndScreen(gameState: gameState),
       }
+      ),
     );
   }
   /*Widget build(BuildContext context) {
