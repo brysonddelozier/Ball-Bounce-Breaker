@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:ball_bounce_breaker/pages/end_screen.dart';
 import 'package:ball_bounce_breaker/pages/game_screen.dart';
 import 'package:ball_bounce_breaker/pages/start_screen.dart';
+import 'package:lock_orientation_screen/lock_orientation_screen.dart';
 
 void main() {
   final gameState = GameState();
