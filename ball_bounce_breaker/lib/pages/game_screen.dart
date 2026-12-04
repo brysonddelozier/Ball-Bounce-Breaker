@@ -128,6 +128,9 @@ class _GameScreenState extends State<GameScreen> {
         _ballSpeedY = -_ballSpeedYMax * (((1 - ((_ballSpeedX / _ballSpeedXMax).abs())) * (0.41)) + 1); //_ballSpeedYMax actually isn't the highest the y value can go; its actually the lowest. This line just makes it so that a ball which is moving more vertically than horizontally moves faster vertically, so its actually adding speed.
         //^^^^^I considered replacing the 0.4 with ((2/sqrt(2)) - 1) to get the right angle calculations, 
         //but I didn't want to import math just for this one thing. 0.41 should be close enough.
+        double mult_factor = 1 + widget.gameState.score / 20;
+        _ballSpeedY *= mult_factor;
+        _ballSpeedX *= mult_factor;
       } else if (_ballY >= _screenSize.height - _ballSize) {
         // Remove a life if the ball hits the bottom.
         widget.gameState.removeLife();
