@@ -32,9 +32,9 @@ class _GameScreenState extends State<GameScreen> {
   double _paddleX = 0.0; // -1.0 (left) to 1.0 (right)
   double _ballX = 0.0;
   double _ballY = 0.0;
-  double _ballSpeedXMax = _ballSpeed; // The maximum horizontal speed the ball can move, if it hits the very edge of the paddle
+  final double _ballSpeedXMax = _ballSpeed; // The maximum horizontal speed the ball can move, if it hits the very edge of the paddle
   double _ballSpeedX = _ballSpeed;
-  double _ballSpeedYMax = _ballSpeed; // OPTIONAL: The maximum vertical speed the ball can move, if it hits the dead center of the paddle
+  final double _ballSpeedYMax = _ballSpeed; // OPTIONAL: The maximum vertical speed the ball can move, if it hits the dead center of the paddle
   double _ballSpeedY = -_ballSpeed; // starts moving up
   Size _screenSize = Size.zero; // set once LayoutBuilder measures the screen
   bool _isPlaying = false;
